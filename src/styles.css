@@ -382,17 +382,55 @@ button {
 }
 .banner {
   position: relative;
-  height: 176px;
+  height: 210px;
   border-radius: 14px;
   overflow: hidden;
-  background: radial-gradient(120% 140% at 85% 0%, #1d2a4a 0%, #0b0f1c 45%, #07080c 100%);
+  /* night-sky colours from the artwork, shown while the image loads */
+  background: radial-gradient(60% 120% at 50% 50%, #6b5a2a 0%, #1d2b4f 45%, #0d1530 100%);
   border: 1px solid #000;
+  isolation: isolate;
 }
-.banner canvas {
+.banner-art {
   position: absolute;
-  inset: 0;
+  inset: -16px; /* bleed so parallax never shows an edge */
+}
+.banner-art img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: 50% 47%; /* keep the moon + sunflower in the strip */
+  display: block;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.9s ease, transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.banner-art img.is-loaded {
+  opacity: 1;
+  transform: scale(1);
+}
+.banner-art img.is-loaded.drift {
+  animation: banner-drift 26s ease-in-out infinite alternate;
+}
+@keyframes banner-drift {
+  from {
+    object-position: 50% 44%;
+    transform: scale(1);
+  }
+  to {
+    object-position: 50% 51%;
+    transform: scale(1.06);
+  }
+}
+.banner-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* soft vignette so the caption stays readable */
+  background: linear-gradient(to top, rgba(5, 8, 20, 0.55), transparent 45%),
+    radial-gradient(120% 90% at 50% 50%, transparent 60%, rgba(5, 8, 20, 0.35));
+}
+.banner canvas {
+  display: none;
 }
 .banner-caption {
   position: absolute;
@@ -409,7 +447,7 @@ button {
   pointer-events: none;
 }
 .banner-caption span {
-  color: #ff9a6b;
+  color: #f5c542; /* sunflower yellow */
 }
 .caret {
   display: inline-block;
@@ -1684,7 +1722,7 @@ a:hover .up {
     padding: 8px 8px 0;
   }
   .banner {
-    height: 150px;
+    height: 170px;
   }
   .profile {
     flex-direction: column;
@@ -1944,6 +1982,7 @@ a:hover .up {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .banner-art img.is-loaded.drift,
   .scanlines span,
   .live-dot.ping::after,
   .avatar {
