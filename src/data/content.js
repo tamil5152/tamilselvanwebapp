@@ -17,10 +17,10 @@ export const profile = {
   resume: '/TamilSelvan_Resume.pdf',
   // Titles that rotate under the name (every 3.2 s).
   roles: ['Software Development Engineer', 'Full Stack Developer', 'Java & Node.js Backend', 'AI/ML Enthusiast'],
-  // Profile pictures, first one shown by default. The first is your GitHub avatar, loaded live,
-  // so it updates whenever you change it on GitHub. Missing images are skipped; the "TS"
-  // monogram is always the last option, and clicking the avatar cycles through them.
-  avatars: ['https://github.com/tamil5152.png?size=320'],
+  // Profile pictures, first one shown by default; clicking the avatar cycles through them.
+  // 1) your photo in public/profile.jpg  2) your GitHub avatar, loaded live from GitHub.
+  // Missing images are skipped, and the "TS" monogram is always the last option.
+  avatars: ['/profile.jpg', 'https://github.com/tamil5152.png?size=320'],
   // Live visitor counter (counts once per browser session). Set to '' to hide it.
   viewsKey: 'tamil5152_portfolio_views',
   openTo: 'full stack, Java backend and AI/ML roles',
