@@ -27,15 +27,13 @@ export const profile = {
 }
 
 export const about = {
-  // Written for clients and hiring managers: outcomes first, every figure from the résumé.
   points: [
-    "I build software that businesses depend on, and I take full ownership of it, from the first conversation to launch and long after.",
-    'At CARATSTONE Solutions, I designed, built and now run the company’s learning platform. Every day, 100–200 learners, instructors and administrators rely on it, and each of them sees exactly what they should and nothing more.',
-    'At BELVO, an education software company serving more than 100 clients, I made the product faster and more dependable: responses 60% quicker, 40% fewer repeat bugs, and a rebuilt website that loads 45% faster and helped bring in 30% more new clients.',
-    'Work with me and you can expect clear communication, honest timelines, and work that is finished properly, not just demoed.',
+    "Hey, I'm Tamil, a full stack developer who builds web apps people actually use every day, not just demo once. I care about the details nobody notices until they're missing: pages that load instantly, logins that just work, data that's always right.",
+    "Most of my time goes into backends with Java and Node.js, with React on top. Right now I'm building a learning platform at CARATSTONE that 100–200 people rely on daily, and I love being the one who makes sure it holds up.",
+    "If it breaks at 2 AM, it wasn't finished. I write code the next developer will thank me for. Give me a hard problem over an easy one any day.",
   ],
-  snapshotTitle: 'What you can count on',
-  snapshot: ['Ownership, from idea to launch.', 'Results you can measure.', 'Clear, honest communication.', 'Software built to last.'],
+  snapshotTitle: 'Snapshot',
+  snapshot: ['Shipping real products.', 'Owning it end to end.', 'Obsessed with speed.', 'Learning AI/ML daily.'],
 }
 
 // Cards in the Projects section. `kind` picks the illustrated preview.
