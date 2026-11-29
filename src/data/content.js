@@ -27,12 +27,15 @@ export const profile = {
 }
 
 export const about = {
+  // Written for clients and hiring managers: outcomes first, every figure from the résumé.
   points: [
-    "Hey, I'm Tamil — a Software Development Engineer who builds production web platforms end to end with React, Next.js, Node.js and Spring Boot.",
-    'Right now I own an LMS portal at CARATSTONE Solutions, from the database schema and row-level security to the dashboards 100–200 people use every day.',
-    "Before that I spent a year at BELVO shipping REST APIs, tuning MongoDB and Redis, and rebuilding the company website. I'm studying Computer Science (AI/ML) and graduate in 2027.",
+    "I build software that businesses depend on, and I take full ownership of it, from the first conversation to launch and long after.",
+    'At CARATSTONE Solutions, I designed, built and now run the company’s learning platform. Every day, 100–200 learners, instructors and administrators rely on it, and each of them sees exactly what they should and nothing more.',
+    'At BELVO, an education software company serving more than 100 clients, I made the product faster and more dependable: responses 60% quicker, 40% fewer repeat bugs, and a rebuilt website that loads 45% faster and helped bring in 30% more new clients.',
+    'Work with me and you can expect clear communication, honest timelines, and work that is finished properly, not just demoed.',
   ],
-  snapshot: ['Shipping to real users.', 'Backend that holds up.', 'Tested before merged.', 'Learning AI/ML in depth.'],
+  snapshotTitle: 'What you can count on',
+  snapshot: ['Ownership, from idea to launch.', 'Results you can measure.', 'Clear, honest communication.', 'Software built to last.'],
 }
 
 // Cards in the Projects section. `kind` picks the illustrated preview.

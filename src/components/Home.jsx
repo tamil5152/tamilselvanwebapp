@@ -181,7 +181,7 @@ export function About() {
           ))}
         </ul>
         <BlurFade className="snapshot">
-          <p className="mono-label">Developer snapshot</p>
+          <p className="mono-label">{about.snapshotTitle}</p>
           <ul>
             {about.snapshot.map((s) => (
               <li key={s}>
