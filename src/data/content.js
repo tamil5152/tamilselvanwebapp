@@ -28,11 +28,12 @@ export const profile = {
 
 export const about = {
   points: [
-    "Hey, I'm Tamil — a Software Development Engineer who builds production web platforms end to end with React, Next.js, Node.js and Spring Boot.",
-    'Right now I own an LMS portal at CARATSTONE Solutions, from the database schema and row-level security to the dashboards 100–200 people use every day.',
-    "Before that I spent a year at BELVO shipping REST APIs, tuning MongoDB and Redis, and rebuilding the company website. I'm studying Computer Science (AI/ML) and graduate in 2027.",
+    "Hey, I'm Tamil, a full stack developer who builds web apps people actually use every day, not just demo once. I care about the details nobody notices until they're missing: pages that load instantly, logins that just work, data that's always right.",
+    "Most of my time goes into backends with Java and Node.js, with React on top. Right now I'm building a learning platform at CARATSTONE that 100–200 people rely on daily, and I love being the one who makes sure it holds up.",
+    "If it breaks at 2 AM, it wasn't finished. I write code the next developer will thank me for. Give me a hard problem over an easy one any day.",
   ],
-  snapshot: ['Shipping to real users.', 'Backend that holds up.', 'Tested before merged.', 'Learning AI/ML in depth.'],
+  snapshotTitle: 'Snapshot',
+  snapshot: ['Shipping real products.', 'Owning it end to end.', 'Obsessed with speed.', 'Learning AI/ML daily.'],
 }
 
 // Cards in the Projects section. `kind` picks the illustrated preview.
