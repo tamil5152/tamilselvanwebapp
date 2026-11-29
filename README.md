@@ -21,7 +21,7 @@ The build also writes `dist/404.html` for static hosts that use it as an SPA fal
 
 All text lives in **`src/data/content.js`** — profile, about, projects, experience, education, tech stack and quote.
 
-- **Photos:** put square images at `public/profile.jpg` (and optionally `public/profile2.jpg`). Missing files are skipped;
+- **Photo:** the avatar shows `public/profile.jpg` (replace it to change your photo), then your GitHub picture and the "TS" monogram when clicked. The list is `profile.avatars`; missing images are skipped;
   clicking the avatar cycles through the photos and the "TS" monogram.
 - **Rotating titles and quotes:** `profile.roles` and `quotes` in `content.js`.
 - **View counter:** uses the free CountAPI service with the key in `profile.viewsKey` (set it to `''` to hide the counter).
