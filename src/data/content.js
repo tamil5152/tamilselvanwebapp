@@ -21,6 +21,8 @@ export const profile = {
   // 1) your photo in public/profile.jpg  2) your GitHub avatar, loaded live from GitHub.
   // Missing images are skipped, and the "TS" monogram is always the last option.
   avatars: ['/profile.jpg', 'https://github.com/tamil5152.png?size=320'],
+  // Google Analytics 4 measurement ID, e.g. 'G-ABC123XYZ'. Leave '' to turn analytics off.
+  analyticsId: '',
   // Live visitor counter (counts once per browser session). Set to '' to hide it.
   viewsKey: 'tamil5152_portfolio_views',
   openTo: 'full stack, Java backend and AI/ML roles',

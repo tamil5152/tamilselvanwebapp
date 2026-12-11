@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, Eye, FileText, Mail, MapPin, RefreshCw, Search, Trophy } from 'lucide-react'
 import { about, achievements, education, profile, quotes, stack } from '../data/content.js'
 import Banner from './Banner.jsx'
+import { track } from '../lib/analytics.js'
 import { GithubIcon, LinkedinIcon } from './icons.jsx'
 import { BlurFade, ease, Section, Spacer, Tabs, usePalette } from './primitives.jsx'
 
@@ -209,7 +210,12 @@ export function ContactStrip() {
     <div className="contact-strip">
       {contactLinks.map((c, i) => (
         <BlurFade key={c.label} delay={i * 0.05}>
-          <a href={c.href} target={c.href.startsWith('mailto') ? undefined : '_blank'} rel="noreferrer">
+          <a
+            href={c.href}
+            target={c.href.startsWith('mailto') ? undefined : '_blank'}
+            rel="noreferrer"
+            onClick={() => track('contact_click', { method: c.label.toLowerCase() })}
+          >
             <span className="contact-icon">{c.icon}</span>
             {c.label}
             <ArrowUpRight size={13} className="up" />

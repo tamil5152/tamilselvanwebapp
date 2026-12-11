@@ -20,6 +20,7 @@ import {
 import { profile, projects } from '../data/content.js'
 import { GithubIcon, LinkedinIcon } from './icons.jsx'
 import { usePalette, useTheme } from './primitives.jsx'
+import { track } from '../lib/analytics.js'
 
 export default function CommandPalette() {
   const { open, setOpen } = usePalette()
@@ -68,6 +69,7 @@ export default function CommandPalette() {
             run: async () => {
               try {
                 await navigator.clipboard.writeText(profile.email)
+                track('contact_click', { method: 'copy_email' })
                 setToast('Email copied')
               } catch {
                 window.location.href = `mailto:${profile.email}`

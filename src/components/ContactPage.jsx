@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Check, Copy, Send } from 'lucide-react'
 import { profile } from '../data/content.js'
+import { track } from '../lib/analytics.js'
 import { ContactStrip, Outro } from './Home.jsx'
 import { BlurFade, Section, useClock } from './primitives.jsx'
 
@@ -13,6 +14,7 @@ function MessageForm() {
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
   const submit = (e) => {
     e.preventDefault()
+    track('generate_lead', { method: 'contact_form', topic: form.topic })
     const subject = `${form.topic} — from ${form.name}`
     const body = `${form.message}\n\n— ${form.name}${form.email ? ` (${form.email})` : ''}`
     window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
@@ -58,6 +60,7 @@ export default function ContactPage() {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(profile.email)
+      track('contact_click', { method: 'copy_email' })
       setCopied(true)
       setTimeout(() => setCopied(false), 1500)
     } catch {
