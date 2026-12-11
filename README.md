@@ -28,6 +28,20 @@ All text lives in **`src/data/content.js`** — profile, about, projects, experi
 - **Résumé:** `public/TamilSelvan_Resume.pdf` is what the Resume links open. Replace it to update.
 - **GitHub repos and contribution graph** load live in the visitor's browser; both fall back to a GitHub link if unavailable.
 
+## Google Analytics
+
+1. In Google Analytics, open **Admin → Data streams → your web stream** and copy the **Measurement ID** (`G-XXXXXXXXXX`).
+2. Paste it into `analyticsId` in `src/data/content.js` (or set the `VITE_GA_ID` environment variable in Vercel).
+3. Deploy, open the live site, and check **Reports → Realtime** in Google Analytics; your visit should appear within a minute.
+
+Notes:
+- Page views, including moves between `/`, `/projects`, `/experience` and `/contact`, are recorded by GA4's
+  enhanced measurement (on by default; keep "Page changes based on browser history events" enabled).
+- Outbound clicks (GitHub, LinkedIn) and résumé downloads are recorded automatically by enhanced measurement.
+- Custom events: `contact_click` (method: `github`, `linkedin`, `mail`, `resume`, `copy_email`) and
+  `generate_lead` (message form submitted).
+- Nothing loads while the ID is empty, and `localhost` is never tracked, so your own testing doesn't skew the numbers.
+
 ## Structure
 
 - Pages: `/` (home), `/projects` (with search + live repo list), `/experience`, `/contact` (with message form)
