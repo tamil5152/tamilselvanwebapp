@@ -28,6 +28,13 @@ All text lives in **`src/data/content.js`** — profile, about, projects, experi
 - **Résumé:** `public/TamilSelvan_Resume.pdf` is what the Resume links open. Replace it to update.
 - **GitHub repos and contribution graph** load live in the visitor's browser; both fall back to a GitHub link if unavailable.
 
+## Buy me a coffee
+
+Set `coffee` in `src/data/content.js` to your support page, e.g. `'https://buymeacoffee.com/yourname'`
+(a Ko-fi, PayPal.me or UPI payment link works too). That shows a sunflower-yellow **Buy me a coffee** button next to
+**Let's Talk**, a small link in the footer, and a ⌘K palette action. Leave it `''` to hide them all.
+Clicks are recorded in Google Analytics as `support_click`.
+
 ## Google Analytics
 
 1. In Google Analytics, open **Admin → Data streams → your web stream** and copy the **Measurement ID** (`G-XXXXXXXXXX`).

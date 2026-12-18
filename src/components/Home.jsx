@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, Eye, FileText, Mail, MapPin, RefreshCw, Search, Trophy } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Coffee, Eye, FileText, Mail, MapPin, RefreshCw, Search, Trophy } from 'lucide-react'
 import { about, achievements, education, profile, quotes, stack } from '../data/content.js'
 import Banner from './Banner.jsx'
 import { track } from '../lib/analytics.js'
@@ -293,6 +293,28 @@ export function TechStack() {
   )
 }
 
+/* ───────── Buy me a coffee ───────── */
+/** Sunflower-yellow support button; renders nothing until profile.coffee is set. */
+export function CoffeeButton({ small = false, where = 'outro' }) {
+  if (!profile.coffee) return null
+  return (
+    <a
+      href={profile.coffee}
+      target="_blank"
+      rel="noreferrer"
+      className={small ? 'coffee-link' : 'btn-coffee'}
+      onClick={() => track('support_click', { method: 'buy_me_a_coffee', location: where })}
+    >
+      <span className="coffee-cup" aria-hidden="true">
+        <i className="steam" />
+        <i className="steam" />
+        <Coffee size={small ? 13 : 15} />
+      </span>
+      Buy me a coffee
+    </a>
+  )
+}
+
 /* ───────── Outro: CTA + quote ───────── */
 export function Outro() {
   return (
@@ -302,11 +324,17 @@ export function Outro() {
           <BlurFade as="p" className="outro-text">
             If you've read this far, you might be interested in working together. I'm open to {profile.openTo}.
           </BlurFade>
-          <BlurFade delay={0.1}>
+          <BlurFade delay={0.1} className="cta-row">
             <Link to="/contact" className="btn-dark">
               Let's Talk <ArrowRight size={14} />
             </Link>
+            <CoffeeButton />
           </BlurFade>
+          {profile.coffee && (
+            <BlurFade as="p" delay={0.15} className="coffee-note">
+              Like what I build? A coffee keeps the side projects coming.
+            </BlurFade>
+          )}
         </div>
       </Section>
       <Spacer />
