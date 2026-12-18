@@ -23,7 +23,7 @@ export const profile = {
   avatars: ['/profile.jpg', 'https://github.com/tamil5152.png?size=320'],
   // "Buy me a coffee" page, e.g. 'https://buymeacoffee.com/yourname' (or Ko-fi, a UPI/PayPal link…).
   // Leave '' to hide the coffee buttons.
-  coffee: '',
+  coffee: 'https://buymeacoffee.com/tamil_selvan',
   // Google Analytics 4 measurement ID, e.g. 'G-ABC123XYZ'. Leave '' to turn analytics off.
   analyticsId: '',
   // Live visitor counter (counts once per browser session). Set to '' to hide it.
