@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   Briefcase,
+  Coffee,
   Check,
   Compass,
   Copy,
@@ -77,6 +78,20 @@ export default function CommandPalette() {
             },
           },
           { label: 'Open résumé', hint: 'PDF', icon: FileText, run: ext(profile.resume) },
+          ...(profile.coffee
+            ? [
+                {
+                  label: 'Buy me a coffee',
+                  hint: 'Support my work',
+                  keywords: 'support donate tip',
+                  icon: Coffee,
+                  run: () => {
+                    track('support_click', { method: 'buy_me_a_coffee', location: 'palette' })
+                    window.open(profile.coffee, '_blank', 'noopener')
+                  },
+                },
+              ]
+            : []),
           { label: 'Toggle theme', hint: 'Light / dark', icon: Moon, run: toggle },
           { label: 'Open GitHub', hint: `@${profile.githubUser}`, icon: () => <GithubIcon size={15} />, run: ext(profile.github) },
           { label: 'Open LinkedIn', hint: 'linkedin.com/in/tamil--selvan', icon: () => <LinkedinIcon size={15} />, run: ext(profile.linkedin) },

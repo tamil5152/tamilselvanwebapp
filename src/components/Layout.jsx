@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom'
 import { profile } from '../data/content.js'
 import CommandPalette from './CommandPalette.jsx'
 import Header from './Header.jsx'
+import { CoffeeButton } from './Home.jsx'
 import Oneko from './Oneko.jsx'
 import { useClock } from './primitives.jsx'
 
@@ -72,6 +73,7 @@ function Footer() {
       <p className="mono-soft">
         <i className="live-dot ping" /> {profile.location} · {time}
       </p>
+      <CoffeeButton small where="footer" />
     </footer>
   )
 }
